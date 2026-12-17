@@ -6,7 +6,7 @@
 
 ![Apple Silicon](https://img.shields.io/badge/macOS-Apple%20Silicon-25635A) ![VS Code](https://img.shields.io/badge/VS%20Code-1.85%2B-1769A6) ![Version](https://img.shields.io/badge/release-0.7.37-6A4E85)
 
-[**Download the VS Code extension**](https://github.com/nkunievsky/proof-of-human-work-vscode/releases/download/v0.7.37/proof-of-human-work-0.7.37.vsix) &nbsp;·&nbsp; [**Illustrated user guide (PDF)**](docs/user-guide.pdf) &nbsp;·&nbsp; [**Practice project**](examples/first-session)
+[**Download the VS Code extension**](https://github.com/nkunievsky/proof-of-human-work-vscode/releases/download/v0.7.37/proof-of-human-work-0.7.37.vsix) &nbsp;·&nbsp; [**Online verifier**](https://nkunievsky.github.io/proof-of-human-work-verifier/) &nbsp;·&nbsp; [**Illustrated user guide (PDF)**](docs/user-guide.pdf) &nbsp;·&nbsp; [**Practice project**](examples/first-session)
 
 </div>
 
@@ -51,6 +51,10 @@ This release targets **Apple Silicon Macs**. The installation check used macOS 1
 **4 · Verify.** Choose **Verify PDF and certificate**, then select the exported PDF and its matching certificate. Keep any adjacent proof files together.
 
 </td></tr></table>
+
+### Check a published edition online
+
+Readers can [verify a PDF and certificate](https://nkunievsky.github.io/proof-of-human-work-verifier/) or [compare two editions for overlapping allocations](https://nkunievsky.github.io/proof-of-human-work-verifier/#compare) in a browser. For a comparison, supply both PDF/certificate pairs from the same registry. The report distinguishes a shared signed ancestor from time claimed by two distinct allocations.
 
 ### Put the time in an author footnote
 
