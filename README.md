@@ -1,0 +1,89 @@
+<div align="center">
+
+# Proof of Human Work
+
+**Record a writing session. Allocate its time to an edition. Give readers a verifiable PDF.**
+
+![Apple Silicon](https://img.shields.io/badge/macOS-Apple%20Silicon-25635A) ![VS Code](https://img.shields.io/badge/VS%20Code-1.85%2B-1769A6) ![Version](https://img.shields.io/badge/release-0.7.37-6A4E85)
+
+[**Download the VS Code extension**](https://github.com/nkunievsky/proof-of-human-work-vscode/releases/download/v0.7.37/proof-of-human-work-0.7.37.vsix) &nbsp;·&nbsp; [**Illustrated user guide (PDF)**](docs/user-guide.pdf) &nbsp;·&nbsp; [**Practice project**](examples/first-session)
+
+</div>
+
+Proof of Human Work adds a **Session** sidebar to desktop VS Code. While you edit, a local browser tab handles the camera and the extension tracks activity in your project. When you allocate time, the extension builds a PDF and a certificate tied to that edition. A later revision can request continuity with an earlier one.
+
+## Installation
+
+This release targets **Apple Silicon Macs**. The installation check used macOS 15, native arm64 Python 3.12, and a clean desktop VS Code profile. Use a local project folder you trust. The Python runtime and LaTeX distribution are separate installations.
+
+1. **Install the desktop tools.** Install [Visual Studio Code](https://code.visualstudio.com/download), [MacTeX](https://tug.org/mactex/) for PDF compilation, and [Homebrew](https://brew.sh/) if needed. In Terminal, install Python, the PDF renderer and the English OCR engine.
+
+   ```sh
+   brew install python@3.12 poppler tesseract
+   ```
+
+2. **Install the pinned Python dependencies.** These commands create a dedicated environment under your user account and print the absolute path needed in step 4.
+
+   ```sh
+   workvenv="$HOME/.local/share/proof-of-human-work/venv"
+   "$(brew --prefix python@3.12)/bin/python3.12" -m venv "$workvenv"
+   "$workvenv/bin/python" -m pip install -r https://raw.githubusercontent.com/nkunievsky/proof-of-human-work-vscode/v0.7.37/requirements.txt
+   "$workvenv/bin/python" -c 'import cv2, ezkl, chiavdf; print("Python environment ready")'
+   printf '%s\n' "$workvenv/bin/python"
+   ```
+
+3. **Install the VSIX.** Download the [installer](https://github.com/nkunievsky/proof-of-human-work-vscode/releases/download/v0.7.37/proof-of-human-work-0.7.37.vsix). In VS Code press **⇧⌘P**, run **Extensions: Install from VSIX…**, and select the downloaded file. Reload the window if prompted. The [release](https://github.com/nkunievsky/proof-of-human-work-vscode/releases/tag/v0.7.37) includes SHA-256 checksums.
+
+   <img src="docs/images/install.png" width="590" alt="VS Code command palette with Install from VSIX selected">
+
+4. **Connect the environment.** In **Code → Settings → Settings**, search for `@id:paperPresence.pythonPath`. Paste the absolute Python path from step 2 into the **User** setting. Open your paper’s **folder**, then click **Proof of Human Work** in the Activity Bar. The Session sidebar should show **Start session**.
+
+## Your first edition
+
+<table><tr><td width="30%" valign="top"><img src="docs/images/session.png" alt="Session sidebar before recording starts" width="270"></td><td valign="top">
+
+**1 · Prepare the paper.** Open your main LaTeX file. The [practice document](examples/first-session/main.tex) already includes the statement in an author footnote. Put a standalone English **Abstract** on page one, followed on that page by **Introduction**, **Background**, or **Overview**.
+
+**2 · Record.** Click **Start session**, select the main file if prompted, and name the paper. Enable the camera on the local browser page, then return to the project in VS Code. Keep the tab open. Check the camera, liveness and editor indicators if time stays at zero.
+
+**3 · Allocate.** Save your edits, stop the session, and choose **Create PDF and allocate time**. Follow the storage prompts. Choose a local destination for a private first run. Allow the proof stages to finish.
+
+**4 · Verify.** Choose **Verify PDF and certificate**, then select the exported PDF and its matching certificate. Keep any adjacent proof files together.
+
+</td></tr></table>
+
+### Put the time in an author footnote
+
+Add the definition **before** `\begin{document}`. Place the statement where the reader should see it. Both snippets are available as copy buttons in the sidebar.
+
+```tex
+\providecommand{\PaperPresenceStatement}{Certified time pending.}
+\author{Example Author\thanks{\PaperPresenceStatement{}}}
+```
+
+### Chain a revision
+
+After finalizing, choose **Start next session** and record the revision. Save your changes and choose **Chain current version**. Select the predecessor and follow the provider, model and witness prompts. **This computer** is a personal test. **GitHub Actions** uses a GitHub-hosted witness and asks permission to set up a public launcher on first use. Your selected AI provider receives the consolidated manuscripts and may charge your API account. The certificate records the witness mode and model.
+
+For GitHub publishing or the hosted witness, install Git and a current GitHub CLI, then authenticate with `gh auth login`. For the hosted witness, `gh attestation verify --help` should be available. Publishing targets a repository you can write to. The inline continuity protocol in this release allows 64 KiB for the complete serialized request and 16 KiB for the response. A pair of long manuscripts can exceed this limit. The proof tools may need network access for initial setup data.
+
+### What to keep and what to share
+
+| File | Use |
+| --- | --- |
+| `paper-with-proof.pdf` | The exact exported PDF to share and verify. Recompiling produces a different file. |
+| `certificate.json` and any adjacent `pp-*.blob` files | Keep together so the verifier can retrieve all the evidence. |
+| arXiv source ZIP and preview, when generated | Use the linked submission version when public URLs exist. A local preview contains local links. |
+| Project and private registry data | Keep locally for future revisions. Publish through the extension’s export flow to select the public artifacts. |
+
+The certificate distinguishes recorded presence from estimated editor activity. Camera evidence supports a qualifying face under the protocol. It does not identify the author or establish what they were thinking. Current camera-backed certificates can disclose recording minutes. External timestamp services receive commitments. Manuscripts go to the selected AI provider when you request a continuity comparison.
+
+### If something looks wrong
+
+- **No sidebar:** Open a trusted local folder. In the command palette, run **View: Open View…** and select the Proof of Human Work **Session** view.
+- **Registry startup error:** Recheck the absolute Python path and run the import check above in Terminal. If upgrading, stop the old recording before reloading VS Code.
+- **Camera tab closed or credit paused:** Stop and start the session to open a fresh local link. Enable the camera and return focus to the project editor. Incomplete or unsupported minutes may be excluded.
+- **PDF build or abstract error:** Compile the main `.tex` file independently, confirm that the first page meets the heading requirement, and check that `pdftoppm` and `tesseract` are installed.
+- **Sharing failed after allocation:** Use **Publish PDF and Certificate** to retry sharing the finalized edition.
+
+[Open the illustrated guide](docs/user-guide.pdf) · [Download release assets](https://github.com/nkunievsky/proof-of-human-work-vscode/releases/tag/v0.7.37) · [Report an installation issue](https://github.com/nkunievsky/proof-of-human-work-vscode/issues)
