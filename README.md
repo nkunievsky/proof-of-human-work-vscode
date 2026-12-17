@@ -54,7 +54,7 @@ This release targets **Apple Silicon Macs**. The installation check used macOS 1
 
 ### Check a published edition online
 
-Readers can [verify a PDF and certificate](https://nkunievsky.github.io/proof-of-human-work-verifier/) or [compare two editions for overlapping allocations](https://nkunievsky.github.io/proof-of-human-work-verifier/#compare) in a browser. For a comparison, supply both PDF/certificate pairs from the same registry. The report distinguishes a shared signed ancestor from time claimed by two distinct allocations.
+Readers can [verify a PDF and certificate](https://nkunievsky.github.io/proof-of-human-work-verifier/) or [compare two editions for overlapping allocations](https://nkunievsky.github.io/proof-of-human-work-verifier/#compare) in a browser. For a comparison, supply two certificates from the same registry. Add either PDF to check its document match. The report distinguishes a shared signed ancestor from time claimed by two distinct allocations.
 
 ### Put the time in an author footnote
 
