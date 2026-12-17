@@ -4,9 +4,9 @@
 
 **Record a writing session. Allocate its time to an edition. Give readers a verifiable PDF.**
 
-![Apple Silicon](https://img.shields.io/badge/macOS-Apple%20Silicon-25635A) ![VS Code](https://img.shields.io/badge/VS%20Code-1.85%2B-1769A6) ![Version](https://img.shields.io/badge/release-0.7.37-6A4E85)
+![Apple Silicon](https://img.shields.io/badge/macOS-Apple%20Silicon-25635A) ![VS Code](https://img.shields.io/badge/VS%20Code-1.85%2B-1769A6) ![Version](https://img.shields.io/badge/release-0.7.38-6A4E85)
 
-[**Download the VS Code extension**](https://github.com/nkunievsky/proof-of-human-work-vscode/releases/download/v0.7.37/proof-of-human-work-0.7.37.vsix) &nbsp;·&nbsp; [**Online verifier**](https://nkunievsky.github.io/proof-of-human-work-verifier/) &nbsp;·&nbsp; [**Illustrated user guide (PDF)**](docs/user-guide.pdf) &nbsp;·&nbsp; [**Practice project**](examples/first-session)
+[**Download the VS Code extension**](https://github.com/nkunievsky/proof-of-human-work-vscode/releases/download/v0.7.38/proof-of-human-work-0.7.38.vsix) &nbsp;·&nbsp; [**Online verifier**](https://nkunievsky.github.io/proof-of-human-work-verifier/) &nbsp;·&nbsp; [**Illustrated user guide (PDF)**](docs/user-guide.pdf) &nbsp;·&nbsp; [**Practice project**](examples/first-session)
 
 </div>
 
@@ -27,12 +27,12 @@ This release targets **Apple Silicon Macs**. The installation check used macOS 1
    ```sh
    workvenv="$HOME/.local/share/proof-of-human-work/venv"
    "$(brew --prefix python@3.12)/bin/python3.12" -m venv "$workvenv"
-   "$workvenv/bin/python" -m pip install -r https://raw.githubusercontent.com/nkunievsky/proof-of-human-work-vscode/v0.7.37/requirements.txt
+   "$workvenv/bin/python" -m pip install -r https://raw.githubusercontent.com/nkunievsky/proof-of-human-work-vscode/v0.7.38/requirements.txt
    "$workvenv/bin/python" -c 'import cv2, ezkl, chiavdf; print("Python environment ready")'
    printf '%s\n' "$workvenv/bin/python"
    ```
 
-3. **Install the VSIX.** Download the [installer](https://github.com/nkunievsky/proof-of-human-work-vscode/releases/download/v0.7.37/proof-of-human-work-0.7.37.vsix). In VS Code press **⇧⌘P**, run **Extensions: Install from VSIX…**, and select the downloaded file. Reload the window if prompted. The [release](https://github.com/nkunievsky/proof-of-human-work-vscode/releases/tag/v0.7.37) includes SHA-256 checksums.
+3. **Install the VSIX.** Download the [installer](https://github.com/nkunievsky/proof-of-human-work-vscode/releases/download/v0.7.38/proof-of-human-work-0.7.38.vsix). In VS Code press **⇧⌘P**, run **Extensions: Install from VSIX…**, and select the downloaded file. Reload the window if prompted. The [release](https://github.com/nkunievsky/proof-of-human-work-vscode/releases/tag/v0.7.38) includes SHA-256 checksums.
 
    <img src="docs/images/install.png" width="590" alt="VS Code command palette with Install from VSIX selected">
 
@@ -48,7 +48,7 @@ This release targets **Apple Silicon Macs**. The installation check used macOS 1
 
 **3 · Allocate.** Save your edits, stop the session, and choose **Create PDF and allocate time**. Follow the storage prompts. Choose a local destination for a private first run. Allow the proof stages to finish.
 
-**4 · Verify.** Choose **Verify PDF and certificate**, then select the exported PDF and its matching certificate. Keep any adjacent proof files together.
+**4 · Verify.** Choose **Verify PDF and certificate**, then select the exported PDF and its matching certificate. The exported certificate contains all its proof files.
 
 </td></tr></table>
 
@@ -76,7 +76,7 @@ For GitHub publishing or the hosted witness, install Git and a current GitHub CL
 | File | Use |
 | --- | --- |
 | `paper-with-proof.pdf` | The exact exported PDF to share and verify. Recompiling produces a different file. |
-| `certificate.json` and any adjacent `pp-*.blob` files | Keep together so the verifier can retrieve all the evidence. |
+| `certificate.json` | Select this one file in the verifier. The PDF is optional for checking the certificate and required for checking the paper itself. |
 | arXiv source ZIP and preview, when generated | Use the linked submission version when public URLs exist. A local preview contains local links. |
 | Project and private registry data | Keep locally for future revisions. Publish through the extension’s export flow to select the public artifacts. |
 
@@ -90,4 +90,4 @@ The certificate distinguishes recorded presence from estimated editor activity. 
 - **PDF build or abstract error:** Compile the main `.tex` file independently, confirm that the first page meets the heading requirement, and check that `pdftoppm` and `tesseract` are installed.
 - **Sharing failed after allocation:** Use **Publish PDF and Certificate** to retry sharing the finalized edition.
 
-[Open the illustrated guide](docs/user-guide.pdf) · [Download release assets](https://github.com/nkunievsky/proof-of-human-work-vscode/releases/tag/v0.7.37) · [Report an installation issue](https://github.com/nkunievsky/proof-of-human-work-vscode/issues)
+[Open the illustrated guide](docs/user-guide.pdf) · [Download release assets](https://github.com/nkunievsky/proof-of-human-work-vscode/releases/tag/v0.7.38) · [Report an installation issue](https://github.com/nkunievsky/proof-of-human-work-vscode/issues)
