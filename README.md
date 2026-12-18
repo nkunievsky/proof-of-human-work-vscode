@@ -12,6 +12,8 @@
 
 Proof of Human Work adds a **Session** sidebar to desktop VS Code. While you edit, a local browser tab handles the camera and the extension tracks activity in your project. When you allocate time, the extension builds a PDF and a certificate tied to that edition. A later revision can request continuity with an earlier one.
 
+The [illustrated user guide](docs/user-guide.pdf) walks through **all five storage options on pages 4–8** and **version chaining on pages 9–13**. [Download the PDF](https://raw.githubusercontent.com/nkunievsky/proof-of-human-work-vscode/main/docs/user-guide.pdf) to use its clickable contents.
+
 ## System requirements
 
 **The recording extension requires an Apple Silicon Mac (M1 or newer) running macOS 15 Sequoia or later.** Intel Macs, Windows, Linux and browser-based VS Code are unsupported. Readers can use the [browser verifier](https://nkunievsky.github.io/proof-of-human-work-verifier/) without installing the Mac extension.
@@ -58,7 +60,7 @@ The bundled proof tools are Apple Silicon binaries. The [prebuilt Python 3.12 pa
 
 **2 · Record.** Click **Start session**, select the main file if prompted, and name the paper. Enable the camera on the local browser page, then return to the project in VS Code. Keep the tab open. Check the camera, liveness and editor indicators if time stays at zero.
 
-**3 · Allocate.** Save your edits, stop the session, and choose **Create PDF and allocate time**. Follow the storage prompts. Choose a local destination for a private first run. Allow the proof stages to finish.
+**3 · Allocate.** Save your edits, stop the session, and choose **Create PDF and allocate time**. For a first trial, select **Save beside the project** in an unshared folder. If the paper has no visible statement, choose whether to add one. Wait for the proof stages to finish and select **Show files**.
 
 **4 · Verify.** Choose **Verify PDF and certificate**, then select the exported PDF and its matching certificate. The exported certificate contains all its proof files.
 
@@ -79,7 +81,11 @@ Add the definition **before** `\begin{document}`. Place the statement where the 
 
 ### Chain a revision
 
-After finalizing, choose **Start next session** and record the revision. Save your changes and choose **Chain current version**. Select the predecessor and follow the provider, model and witness prompts. **This computer** is a personal test. **GitHub Actions** uses a GitHub-hosted witness and asks permission to set up a public launcher on first use. Your selected AI provider receives the consolidated manuscripts and may charge your API account. The certificate records the witness mode and model.
+1. In the same project, choose **Start next session** and **Continue … as the next version**. Record the revision and save your changes.
+2. Choose **Chain current version** and select the predecessor by date and edition ID. This command also creates the PDF and allocates the new time. If you already clicked **Create PDF and allocate time**, choose **Carry forward time from…** to reach the same workflow.
+3. Choose a witness. The [online verifier](https://nkunievsky.github.io/proof-of-human-work-verifier/) requires **GitHub Actions** for every link in a chain. First use can prompt you to create a public witness repository. **This computer** is for personal tests. **Independent notary** requires an operator and a verifier configured to trust its key.
+4. Select a provider, enter its API key and choose a model. The provider receives the consolidated LaTeX manuscripts and may charge your API account. The certificate records the model and witness.
+5. Choose where to save the pair. You can use GitHub Actions as the witness and still save the PDF locally. Verify the new PDF and certificate together.
 
 For GitHub publishing or the hosted witness, install Git and a current GitHub CLI, then authenticate with `gh auth login`. For the hosted witness, `gh attestation verify --help` should be available. Publishing targets a repository you can write to. The inline continuity protocol in this release allows 64 KiB for the complete serialized request and 16 KiB for the response. A pair of long manuscripts can exceed this limit. The proof tools may need network access for initial setup data.
 
