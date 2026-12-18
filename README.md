@@ -4,17 +4,37 @@
 
 **Record a writing session. Allocate its time to an edition. Give readers a verifiable PDF.**
 
-![Apple Silicon](https://img.shields.io/badge/macOS-Apple%20Silicon-25635A) ![VS Code](https://img.shields.io/badge/VS%20Code-1.85%2B-1769A6) ![Version](https://img.shields.io/badge/release-0.7.38-6A4E85)
+![Apple Silicon only](https://img.shields.io/badge/Apple%20Silicon-only-25635A) ![macOS 15 or later](https://img.shields.io/badge/macOS-15%2B-25635A) ![VS Code](https://img.shields.io/badge/VS%20Code-1.85%2B-1769A6) ![Version](https://img.shields.io/badge/release-0.7.39-6A4E85)
 
-[**Download the VS Code extension**](https://github.com/nkunievsky/proof-of-human-work-vscode/releases/download/v0.7.38/proof-of-human-work-0.7.38.vsix) &nbsp;·&nbsp; [**Online verifier**](https://nkunievsky.github.io/proof-of-human-work-verifier/) &nbsp;·&nbsp; [**Illustrated user guide (PDF)**](docs/user-guide.pdf) &nbsp;·&nbsp; [**Practice project**](examples/first-session)
+[**Download the VS Code extension**](https://github.com/nkunievsky/proof-of-human-work-vscode/releases/download/v0.7.39/proof-of-human-work-0.7.39.vsix) &nbsp;·&nbsp; [**Online verifier**](https://nkunievsky.github.io/proof-of-human-work-verifier/) &nbsp;·&nbsp; [**Illustrated user guide (PDF)**](docs/user-guide.pdf) &nbsp;·&nbsp; [**Practice project**](examples/first-session)
 
 </div>
 
 Proof of Human Work adds a **Session** sidebar to desktop VS Code. While you edit, a local browser tab handles the camera and the extension tracks activity in your project. When you allocate time, the extension builds a PDF and a certificate tied to that edition. A later revision can request continuity with an earlier one.
 
-## Installation
+## System requirements
 
-This release targets **Apple Silicon Macs**. The installation check used macOS 15, native arm64 Python 3.12, and a clean desktop VS Code profile. Use a local project folder you trust. The Python runtime and LaTeX distribution are separate installations.
+**The recording extension requires an Apple Silicon Mac (M1 or newer) running macOS 15 Sequoia or later.** Intel Macs, Windows, Linux and browser-based VS Code are unsupported. Readers can use the [browser verifier](https://nkunievsky.github.io/proof-of-human-work-verifier/) without installing the Mac extension.
+
+| Component | Supported setup |
+| --- | --- |
+| Computer | Apple Silicon, native arm64 apps, macOS 15 or later |
+| Editor | [Desktop VS Code](https://code.visualstudio.com/download) 1.85 or later, a trusted local project folder |
+| Python | Native arm64 Python 3.12 and the [pinned packages](requirements.txt) |
+| Publishing tools | MacTeX for LaTeX, Poppler for PDF rendering, Tesseract with English language data |
+| Recording | Camera, permission in a local browser tab and an internet connection for signed timestamps |
+
+The bundled proof tools are Apple Silicon binaries. The [prebuilt Python 3.12 package for chiavdf 1.2.4](https://pypi.org/project/chiavdf/1.2.4/#files) and the [supported Homebrew installation](https://docs.brew.sh/Installation#macos-requirements) set the macOS 15 minimum for these instructions. Check **Apple menu → About This Mac** for your chip and macOS version.
+
+## What changed in 0.7.39
+
+- New Mac editions count key presses, clicks, scrolls and drags across your focused VS Code window, including the integrated terminal and chat. The counter reads totals without capturing key values, commands or pointer coordinates.
+- Visits shorter than 30 seconds can contribute to the activity estimate. A camera or focus interruption ends the current window.
+- The existing time checkpoints now include salted commitments to activity counts. The extension encrypts the counts locally. Readers can verify that the score uses the committed counts. The proof cannot establish who generated the input or whether it concerned the paper.
+
+**Upgrading?** Stop the old recording first. Install the new VSIX and run **Developer: Reload Window**. Existing editions retain the policy they started with. Open the [practice project](examples/first-session) in a fresh folder to test the new policy. To use editor-only events instead, disable `paperPresence.macInputCounts` before starting a new edition.
+
+## Installation
 
 1. **Install the desktop tools.** Install [Visual Studio Code](https://code.visualstudio.com/download), [MacTeX](https://tug.org/mactex/) for PDF compilation, and [Homebrew](https://brew.sh/) if needed. In Terminal, install Python, the PDF renderer and the English OCR engine.
 
@@ -27,12 +47,12 @@ This release targets **Apple Silicon Macs**. The installation check used macOS 1
    ```sh
    workvenv="$HOME/.local/share/proof-of-human-work/venv"
    "$(brew --prefix python@3.12)/bin/python3.12" -m venv "$workvenv"
-   "$workvenv/bin/python" -m pip install -r https://raw.githubusercontent.com/nkunievsky/proof-of-human-work-vscode/v0.7.38/requirements.txt
+   "$workvenv/bin/python" -m pip install -r https://raw.githubusercontent.com/nkunievsky/proof-of-human-work-vscode/v0.7.39/requirements.txt
    "$workvenv/bin/python" -c 'import cv2, ezkl, chiavdf; print("Python environment ready")'
    printf '%s\n' "$workvenv/bin/python"
    ```
 
-3. **Install the VSIX.** Download the [installer](https://github.com/nkunievsky/proof-of-human-work-vscode/releases/download/v0.7.38/proof-of-human-work-0.7.38.vsix). In VS Code press **⇧⌘P**, run **Extensions: Install from VSIX…**, and select the downloaded file. Reload the window if prompted. The [release](https://github.com/nkunievsky/proof-of-human-work-vscode/releases/tag/v0.7.38) includes SHA-256 checksums.
+3. **Install the VSIX.** Download the [installer](https://github.com/nkunievsky/proof-of-human-work-vscode/releases/download/v0.7.39/proof-of-human-work-0.7.39.vsix). In VS Code press **⇧⌘P**, run **Extensions: Install from VSIX…**, and select the downloaded file. Reload the window if prompted. The [release](https://github.com/nkunievsky/proof-of-human-work-vscode/releases/tag/v0.7.39) includes SHA-256 checksums.
 
    <img src="docs/images/install.png" width="590" alt="VS Code command palette with Install from VSIX selected">
 
@@ -80,14 +100,14 @@ For GitHub publishing or the hosted witness, install Git and a current GitHub CL
 | arXiv source ZIP and preview, when generated | Use the linked submission version when public URLs exist. A local preview contains local links. |
 | Project and private registry data | Keep locally for future revisions. Publish through the extension’s export flow to select the public artifacts. |
 
-The certificate distinguishes recorded presence from estimated editor activity. Camera evidence supports a qualifying face under the protocol. It does not identify the author or establish what they were thinking. Current camera-backed certificates can disclose recording minutes. External timestamp services receive commitments. Manuscripts go to the selected AI provider when you request a continuity comparison.
+The certificate distinguishes recorded presence from estimated activity. The new Mac profile uses system-wide event counters while the recording window has focus and the camera qualifies. It resets its baseline at observed interruptions. Very fast focus changes can affect attribution. The public schedule and totals can reveal work patterns. Camera evidence supports a qualifying face under the protocol. It does not identify the author or establish what they were thinking. Current camera-backed certificates can disclose recording minutes. External timestamp services receive commitments. Manuscripts go to the selected AI provider when you request a continuity comparison.
 
 ### If something looks wrong
 
 - **No sidebar:** Open a trusted local folder. In the command palette, run **View: Open View…** and select the Proof of Human Work **Session** view.
 - **Registry startup error:** Recheck the absolute Python path and run the import check above in Terminal. If upgrading, stop the old recording before reloading VS Code.
-- **Camera tab closed or credit paused:** Stop and start the session to open a fresh local link. Enable the camera and return focus to the project editor. Incomplete or unsupported minutes may be excluded.
+- **Camera tab closed or credit paused:** Stop and start the session to open a fresh local link. Enable the camera and return focus to the recorded VS Code window. Incomplete or unsupported minutes may be excluded.
 - **PDF build or abstract error:** Compile the main `.tex` file independently, confirm that the first page meets the heading requirement, and check that `pdftoppm` and `tesseract` are installed.
 - **Sharing failed after allocation:** Use **Publish PDF and Certificate** to retry sharing the finalized edition.
 
-[Open the illustrated guide](docs/user-guide.pdf) · [Download release assets](https://github.com/nkunievsky/proof-of-human-work-vscode/releases/tag/v0.7.38) · [Report an installation issue](https://github.com/nkunievsky/proof-of-human-work-vscode/issues)
+[Open the illustrated guide](docs/user-guide.pdf) · [Download release assets](https://github.com/nkunievsky/proof-of-human-work-vscode/releases/tag/v0.7.39) · [Report an installation issue](https://github.com/nkunievsky/proof-of-human-work-vscode/issues)
