@@ -4,7 +4,7 @@
 
 **Record a writing session. Allocate its time to an edition. Give readers a verifiable PDF.**
 
-![Apple Silicon only](https://img.shields.io/badge/Apple%20Silicon-only-25635A) ![macOS 15 or later](https://img.shields.io/badge/macOS-15%2B-25635A) ![VS Code](https://img.shields.io/badge/VS%20Code-1.85%2B-1769A6) ![Version](https://img.shields.io/badge/release-0.7.39-6A4E85)
+![Apple Silicon only](https://img.shields.io/badge/Apple%20Silicon-only-25635A) ![macOS 15 or later](https://img.shields.io/badge/macOS-15%2B-25635A) ![VS Code](https://img.shields.io/badge/VS%20Code-1.85%2B-1769A6) ![Version](https://img.shields.io/badge/preview-0.7.39-6A4E85)
 
 [**Download the VS Code extension**](https://github.com/nkunievsky/proof-of-human-work-vscode/releases/download/v0.7.39/proof-of-human-work-0.7.39.vsix) &nbsp;·&nbsp; [**Online verifier**](https://nkunievsky.github.io/proof-of-human-work-verifier/) &nbsp;·&nbsp; [**Illustrated user guide (PDF)**](docs/user-guide.pdf) &nbsp;·&nbsp; [**Practice project**](examples/first-session)
 
@@ -25,14 +25,6 @@ Proof of Human Work adds a **Session** sidebar to desktop VS Code. While you edi
 | Recording | Camera, permission in a local browser tab and an internet connection for signed timestamps |
 
 The bundled proof tools are Apple Silicon binaries. The [prebuilt Python 3.12 package for chiavdf 1.2.4](https://pypi.org/project/chiavdf/1.2.4/#files) and the [supported Homebrew installation](https://docs.brew.sh/Installation#macos-requirements) set the macOS 15 minimum for these instructions. Check **Apple menu → About This Mac** for your chip and macOS version.
-
-## What changed in 0.7.39
-
-- New Mac editions count key presses, clicks, scrolls and drags across your focused VS Code window, including the integrated terminal and chat. The counter reads totals without capturing key values, commands or pointer coordinates.
-- Visits shorter than 30 seconds can contribute to the activity estimate. A camera or focus interruption ends the current window.
-- The existing time checkpoints now include salted commitments to activity counts. The extension encrypts the counts locally. Readers can verify that the score uses the committed counts. The proof cannot establish who generated the input or whether it concerned the paper.
-
-**Upgrading?** Stop the old recording first. Install the new VSIX and run **Developer: Reload Window**. Existing editions retain the policy they started with. Open the [practice project](examples/first-session) in a fresh folder to test the new policy. To use editor-only events instead, disable `paperPresence.macInputCounts` before starting a new edition.
 
 ## Installation
 
