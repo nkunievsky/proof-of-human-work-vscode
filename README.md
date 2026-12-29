@@ -4,15 +4,17 @@
 
 **Record a writing session. Allocate its time to an edition. Give readers a verifiable PDF.**
 
-![Apple Silicon only](https://img.shields.io/badge/Apple%20Silicon-only-25635A) ![macOS 15 or later](https://img.shields.io/badge/macOS-15%2B-25635A) ![VS Code](https://img.shields.io/badge/VS%20Code-1.85%2B-1769A6) ![Version](https://img.shields.io/badge/preview-0.7.40-6A4E85)
+![Apple Silicon only](https://img.shields.io/badge/Apple%20Silicon-only-25635A) ![macOS 15 or later](https://img.shields.io/badge/macOS-15%2B-25635A) ![VS Code](https://img.shields.io/badge/VS%20Code-1.85%2B-1769A6) ![Version](https://img.shields.io/badge/preview-0.7.58-6A4E85)
 
-[**Download the VS Code extension**](https://github.com/nkunievsky/proof-of-human-work-vscode/releases/download/v0.7.40/proof-of-human-work-0.7.40.vsix) &nbsp;·&nbsp; [**Online verifier**](https://nkunievsky.github.io/proof-of-human-work-verifier/) &nbsp;·&nbsp; [**Illustrated user guide (PDF)**](docs/user-guide.pdf) &nbsp;·&nbsp; [**Practice project**](examples/first-session)
+[**Download the VS Code extension**](https://github.com/nkunievsky/proof-of-human-work-vscode/releases/download/v0.7.58/proof-of-human-work-0.7.58.vsix) &nbsp;·&nbsp; [**Online verifier**](https://nkunievsky.github.io/proof-of-human-work-verifier/) &nbsp;·&nbsp; [**Illustrated user guide (PDF)**](docs/user-guide.pdf) &nbsp;·&nbsp; [**Practice project**](examples/first-session)
 
 </div>
 
 Proof of Human Work adds a **Session** sidebar to desktop VS Code. While you edit, a local browser tab handles the camera and the extension tracks activity in your project. When you allocate time, the extension builds a PDF and a certificate tied to that edition. A later revision can request continuity with an earlier one.
 
-The [illustrated user guide](docs/user-guide.pdf) walks through **all five storage options on pages 4–8** and **version chaining on pages 9–13**. [Download the PDF](https://raw.githubusercontent.com/nkunievsky/proof-of-human-work-vscode/main/docs/user-guide.pdf) to use its clickable contents.
+The [illustrated user guide](docs/user-guide.pdf) walks through **all five storage options on pages 4–8** and **version chaining on pages 9–13**. See **pages 14–16 for default and custom LaTeX comments**, page 18 for arXiv, and page 19 for verification. [Download the PDF](https://raw.githubusercontent.com/nkunievsky/proof-of-human-work-vscode/main/docs/user-guide.pdf) to use its clickable contents.
+
+> **Upgrading from an earlier preview?** Finish exports and stop any recording first. Install the new VSIX and run **Developer: Reload Window**. If the sidebar still reports an older registry, restart the Mac after saving your work. Keep your local registry and project files. Earlier certificates keep their original evidence. An edition without a signed LaTeX entry point cannot be used as a predecessor in a new chain. Start a new certified history in that case.
 
 ## System requirements
 
@@ -23,7 +25,7 @@ The [illustrated user guide](docs/user-guide.pdf) walks through **all five stora
 | Computer | Apple Silicon, native arm64 apps, macOS 15 or later |
 | Editor | [Desktop VS Code](https://code.visualstudio.com/download) 1.85 or later, a trusted local project folder |
 | Python | Native arm64 Python 3.12 and the [pinned packages](requirements.txt) |
-| Publishing tools | MacTeX for LaTeX, Poppler for PDF rendering, Tesseract with English language data |
+| Publishing tools | MacTeX for LaTeX. Poppler and Tesseract support older abstract checks. |
 | Recording | Camera, permission in a local browser tab and an internet connection for signed timestamps |
 
 The bundled proof tools are Apple Silicon binaries. The [prebuilt Python 3.12 package for chiavdf 1.2.4](https://pypi.org/project/chiavdf/1.2.4/#files) and the [supported Homebrew installation](https://docs.brew.sh/Installation#macos-requirements) set the macOS 15 minimum for these instructions. Check **Apple menu → About This Mac** for your chip and macOS version.
@@ -41,12 +43,12 @@ The bundled proof tools are Apple Silicon binaries. The [prebuilt Python 3.12 pa
    ```sh
    workvenv="$HOME/.local/share/proof-of-human-work/venv"
    "$(brew --prefix python@3.12)/bin/python3.12" -m venv "$workvenv"
-   "$workvenv/bin/python" -m pip install -r https://raw.githubusercontent.com/nkunievsky/proof-of-human-work-vscode/v0.7.40/requirements.txt
+   "$workvenv/bin/python" -m pip install -r https://raw.githubusercontent.com/nkunievsky/proof-of-human-work-vscode/v0.7.58/requirements.txt
    "$workvenv/bin/python" -c 'import cv2, ezkl, chiavdf; print("Python environment ready")'
    printf '%s\n' "$workvenv/bin/python"
    ```
 
-3. **Install the VSIX.** Download the [installer](https://github.com/nkunievsky/proof-of-human-work-vscode/releases/download/v0.7.40/proof-of-human-work-0.7.40.vsix). In VS Code press **⇧⌘P**, run **Extensions: Install from VSIX…**, and select the downloaded file. Reload the window if prompted. The [release](https://github.com/nkunievsky/proof-of-human-work-vscode/releases/tag/v0.7.40) includes SHA-256 checksums.
+3. **Install the VSIX.** Download the [installer](https://github.com/nkunievsky/proof-of-human-work-vscode/releases/download/v0.7.58/proof-of-human-work-0.7.58.vsix). In VS Code press **⇧⌘P**, run **Extensions: Install from VSIX…**, and select the downloaded file. Reload the window if prompted. The [release](https://github.com/nkunievsky/proof-of-human-work-vscode/releases/tag/v0.7.58) includes SHA-256 checksums.
 
    <img src="docs/images/install.png" width="590" alt="VS Code command palette with Install from VSIX selected">
 
@@ -56,7 +58,7 @@ The bundled proof tools are Apple Silicon binaries. The [prebuilt Python 3.12 pa
 
 <table><tr><td width="30%" valign="top"><img src="docs/images/session.png" alt="Session sidebar before recording starts" width="270"></td><td valign="top">
 
-**1 · Prepare the paper.** Open your main LaTeX file. The [practice document](examples/first-session/main.tex) already includes the statement in an author footnote. Put a standalone English **Abstract** on page one, followed on that page by **Introduction**, **Background**, or **Overview**.
+**1 · Prepare the paper.** Open your main LaTeX file. The [practice document](examples/first-session/main.tex) already includes the statement in an author footnote. Compile the main file with pdfLaTeX. New editions do not require an English abstract or specific headings.
 
 **2 · Record.** Click **Start session**, select the main file if prompted, and name the paper. Enable the camera on the local browser page, then return to the project in VS Code. Keep the tab open. Check the camera, liveness and editor indicators if time stays at zero.
 
@@ -79,15 +81,65 @@ Add the definition **before** `\begin{document}`. Place the statement where the 
 \author{Example Author\thanks{\PaperPresenceStatement{}}}
 ```
 
+The default comment reports total recorded presence and estimated active work across the linked versions. It states the coverage when the model assessed only part of that time. A first edition needs no AI comparison. On a revision the model and witness refer to the latest link.
+
+<img src="docs/images/footnote.png" alt="Example author footnote showing one hour of recorded presence across two versions, 48 minutes of estimated active work and a GitHub-hosted witness" width="680">
+
+### Write your own comment
+
+Choose **Customize LaTeX comment… → Editable comment template** in the sidebar and paste the block once in the preamble after `\documentclass`. Edit the wording in `\PaperPresenceCustomStatement`. Keep the original `\PaperPresenceStatement{}` in the author footnote. The template appends the certificate link automatically. [Try the complete example](examples/custom-comment/main.tex).
+
+```tex
+% Paste in the preamble. Place \PaperPresenceStatement{} in the paper.
+% Edit the wording below. Proof of Human Work appends the certificate link.
+\providecommand{\PaperPresenceStatement}{Certified time pending.}
+\newcommand{\PaperPresenceCustomStatement}{%
+  We recorded \PaperPresenceTotalRecordedTime{} on this manuscript%
+  \PaperPresenceIfActive{, including an estimated
+    \PaperPresenceTotalActiveTime{} of active work}{}.%
+  \PaperPresenceIfChained{ The latest continuity check used
+    \PaperPresenceModel{} with a \PaperPresenceWitness{}.}{}%
+}
+```
+
+The same menu lets you copy individual macros.
+
+| Macro | What readers see |
+| --- | --- |
+| `\PaperPresenceTotalRecordedTime{}` | Recorded presence across the current edition and its certified ancestors |
+| `\PaperPresenceTotalActiveTime{}` | Sum of estimated active work across those editions |
+| `\PaperPresenceTotalModeledTime{}` | Duration the activity model assessed |
+| `\PaperPresenceVersionCount{}` | Number of versions in this history |
+| `\PaperPresenceModel{}` and `\PaperPresenceModelID{}` | Readable model name and exact returned identifier for the latest check |
+| `\PaperPresenceWitness{}` | GitHub-hosted, author-controlled local, or designated independent witness |
+| `\PaperPresenceRecordedTime{}`, `\PaperPresenceEstimatedTime{}`, `\PaperPresenceModeledTime{}` | Recorded, estimated active and modeled time for this edition alone |
+
+`\PaperPresenceIfChained{yes}{no}` hides the comparison sentence on a first edition. `\PaperPresenceIfActive{yes}{no}` handles missing estimates. Outside the template, copy **Draft definitions for individual macros** into the preamble and include `\PaperPresenceProofLink{}` in the text yourself. Ordinary drafts display placeholders. Changing the wording in a later edition leaves earlier signed PDFs intact.
+
 ### Chain a revision
 
-1. In the same project, choose **Start next session** and **Continue … as the next version**. Record the revision and save your changes.
+1. In the same project, choose **Start next version** and **Continue … as the next version**. Record the revision and save your changes.
 2. Choose **Chain current version** and select the predecessor by date and edition ID. This command also creates the PDF and allocates the new time. If you already clicked **Create PDF and allocate time**, choose **Carry forward time from…** to reach the same workflow.
 3. Choose a witness. The [online verifier](https://nkunievsky.github.io/proof-of-human-work-verifier/) requires **GitHub Actions** for every link in a chain. First use can prompt you to create a public witness repository. **This computer** is for personal tests. **Independent notary** requires an operator and a verifier configured to trust its key.
-4. Select a provider, enter its API key and choose a model. The provider receives the consolidated LaTeX manuscripts and may charge your API account. The certificate records the model and witness.
-5. Choose where to save the pair. You can use GitHub Actions as the witness and still save the PDF locally. Verify the new PDF and certificate together.
+4. Choose Google Gemini, OpenAI or Anthropic Claude. Enter your provider API key and select an eligible model from your account. The provider can read both consolidated LaTeX manuscripts, including source comments, and may charge for each comparison. The certificate records the model and witness.
+5. For Gemini with GitHub Actions or a local witness, choose **Gemini Files** for long manuscripts or **Inline LaTeX** for short ones. If prompted, approve creating the public witness repository or installing its workflow only after reviewing the disclosure.
+6. Choose where to save the pair. You can use GitHub Actions as the witness and still save the PDF locally. Verify the new PDF and certificate together.
 
 For GitHub publishing or the hosted witness, install Git and a current GitHub CLI, then authenticate with `gh auth login`. For the hosted witness, `gh attestation verify --help` should be available. Publishing targets a repository you can write to. The inline continuity protocol in this release allows 64 KiB for the complete serialized request and 16 KiB for the response. A pair of long manuscripts can exceed this limit. The proof tools may need network access for initial setup data.
+
+**Gemini Files** uploads both manuscripts to Google. The witness checks their metadata before and after the judgment, which references those files. This relies on Google serving the same file contents throughout. The extension requests deletion afterward. File IDs, sizes and evaluation dates are disclosed. Steps 1–2 check the uploads, step 3 requests the judgment and steps 4–5 recheck the files. **Retry Gemini Files** can authorize another billable judgment. Check the failed step and any previous attempts first.
+
+### Where to save
+
+| Option | Result |
+| --- | --- |
+| Save beside the project | The two reader files under `Proof of Human Work/main - Version 1/` for a first edition of `main.tex` |
+| Choose a local folder… | The same folder structure at the selected destination |
+| Link to a certificate on my website | Upload the exported certificate unchanged and paste its direct HTTPS URL |
+| Upload certificate to GitHub Gist | An unlisted certificate accessible to anyone with its link. The PDF stays local. |
+| Publish PDF and certificate to a GitHub repository | Both files go to the target repository’s default branch. Readers need access. |
+
+A suffix such as `Version 1 (2)` protects an existing folder. Only chaining adds an edition to the signed history. Keep `.presence-output/` private. It can contain the source archive and proof material and may still sync to cloud storage.
 
 ### What to keep and what to share
 
@@ -98,14 +150,18 @@ For GitHub publishing or the hosted witness, install Git and a current GitHub CL
 | arXiv source ZIP and preview, when generated | Use the linked submission version when public URLs exist. A local preview contains local links. |
 | Project and private registry data | Keep locally for future revisions. Publish through the extension’s export flow to select the public artifacts. |
 
-The certificate distinguishes recorded presence from estimated activity. The new Mac profile uses system-wide event counters while the recording window has focus and the camera qualifies. It resets its baseline at observed interruptions. Very fast focus changes can affect attribution. The public schedule and totals can reveal work patterns. Camera evidence supports a qualifying face under the protocol. It does not identify the author or establish what they were thinking. Current camera-backed certificates can disclose recording minutes. External timestamp services receive commitments. Manuscripts go to the selected AI provider when you request a continuity comparison.
+### Privacy and interpretation
+
+New recordings use aggregate Mac event counters while the camera qualifies and the project window has focus. Keep **Mac Input Counts** enabled. The estimate covers activity throughout that window, including terminals and chat. Input counts and camera images stay local. These checks cannot establish who was present, whether the person was concentrating, or who generated the input.
+
+The current profile hides the exact recording dates and minutes in the exported certificate. It exposes the issuance day, totals, relative activity schedule, exclusions and overlap markers. Older certificates may reveal recording times. Timestamp providers receive checkpoint digests. A GitHub witness uses a public workflow with public run metadata. You can still keep the PDF local.
 
 ### If something looks wrong
 
-- **No sidebar:** Open a trusted local folder. In the command palette, run **View: Open View…** and select the Proof of Human Work **Session** view.
-- **Registry startup error:** Recheck the absolute Python path and run the import check above in Terminal. If upgrading, stop the old recording before reloading VS Code.
-- **Camera tab closed or credit paused:** Stop and start the session to open a fresh local link. Enable the camera and return focus to the recorded VS Code window. Incomplete or unsupported minutes may be excluded.
-- **PDF build or abstract error:** Compile the main `.tex` file independently, confirm that the first page meets the heading requirement, and check that `pdftoppm` and `tesseract` are installed.
-- **Sharing failed after allocation:** Use **Publish PDF and Certificate** to retry sharing the finalized edition.
+- **No sidebar.** Open a trusted local folder and use **View: Open View… → Session** under Proof of Human Work.
+- **Camera tab closed.** When frames stop, select **Reopen camera** in the same sidebar, then **Enable camera** in the new tab.
+- **Slow export.** Leave VS Code open. Check the progress message. Background time proofs and parallel proving are configurable in **Recording settings**.
+- **Source changed.** Resume this edition, save the current inputs while recording and stop before allocating.
+- **Sharing failed after allocation.** Run **Publish PDF and Certificate** on the finalized edition to retry delivery without allocating again.
 
-[Open the illustrated guide](docs/user-guide.pdf) · [Download release assets](https://github.com/nkunievsky/proof-of-human-work-vscode/releases/tag/v0.7.40) · [Report an installation issue](https://github.com/nkunievsky/proof-of-human-work-vscode/issues)
+[Open the illustrated guide](docs/user-guide.pdf) · [Download release assets](https://github.com/nkunievsky/proof-of-human-work-vscode/releases/tag/v0.7.58) · [Report an installation issue](https://github.com/nkunievsky/proof-of-human-work-vscode/issues)
