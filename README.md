@@ -4,9 +4,9 @@
 
 **Record a writing session. Allocate its time to an edition. Give readers a verifiable PDF.**
 
-![Apple Silicon only](https://img.shields.io/badge/Apple%20Silicon-only-25635A) ![macOS 15 or later](https://img.shields.io/badge/macOS-15%2B-25635A) ![VS Code](https://img.shields.io/badge/VS%20Code-1.85%2B-1769A6) ![Version](https://img.shields.io/badge/preview-0.7.58-6A4E85)
+![Apple Silicon only](https://img.shields.io/badge/Apple%20Silicon-only-25635A) ![macOS 15 or later](https://img.shields.io/badge/macOS-15%2B-25635A) ![VS Code](https://img.shields.io/badge/VS%20Code-1.85%2B-1769A6) ![Version](https://img.shields.io/badge/preview-0.7.64-6A4E85)
 
-[**Download the VS Code extension**](https://github.com/nkunievsky/proof-of-human-work-vscode/releases/download/v0.7.58/proof-of-human-work-0.7.58.vsix) &nbsp;·&nbsp; [**Online verifier**](https://nkunievsky.github.io/proof-of-human-work-verifier/) &nbsp;·&nbsp; [**Illustrated user guide (PDF)**](docs/user-guide.pdf) &nbsp;·&nbsp; [**Practice project**](examples/first-session)
+[**Download the VS Code extension**](https://github.com/nkunievsky/proof-of-human-work-vscode/releases/download/v0.7.64/proof-of-human-work-0.7.64.vsix) &nbsp;·&nbsp; [**Online verifier**](https://nkunievsky.github.io/proof-of-human-work-verifier/) &nbsp;·&nbsp; [**Illustrated user guide (PDF)**](docs/user-guide.pdf) &nbsp;·&nbsp; [**Practice project**](examples/first-session)
 
 </div>
 
@@ -14,7 +14,7 @@ Proof of Human Work adds a **Session** sidebar to desktop VS Code. While you edi
 
 The [illustrated user guide](docs/user-guide.pdf) walks through **all five storage options on pages 4–8** and **version chaining on pages 9–13**. See **pages 14–16 for default and custom LaTeX comments**, page 18 for arXiv, and page 19 for verification. [Download the PDF](https://raw.githubusercontent.com/nkunievsky/proof-of-human-work-vscode/main/docs/user-guide.pdf) to use its clickable contents.
 
-> **Upgrading from an earlier preview?** Finish exports and stop any recording first. Install the new VSIX and run **Developer: Reload Window**. If the sidebar still reports an older registry, restart the Mac after saving your work. Keep your local registry and project files. Earlier certificates keep their original evidence. An edition without a signed LaTeX entry point cannot be used as a predecessor in a new chain. Start a new certified history in that case.
+> **Upgrading from an earlier preview?** Finish exports and stop recording. Repeat step 2 to update the Python packages for direct GitHub connections. Install the new VSIX and run **Developer: Reload Window**. If the sidebar still reports an older registry, restart the Mac after saving your work. Keep your local registry and project files. If a saved session used the older workspace snapshot, resume it once, save the paper and stop again. Earlier certificates keep their original evidence. An edition without a signed LaTeX entry point cannot be used as a predecessor in a new chain. Start a new certified history in that case.
 
 ## System requirements
 
@@ -43,16 +43,39 @@ The bundled proof tools are Apple Silicon binaries. The [prebuilt Python 3.12 pa
    ```sh
    workvenv="$HOME/.local/share/proof-of-human-work/venv"
    "$(brew --prefix python@3.12)/bin/python3.12" -m venv "$workvenv"
-   "$workvenv/bin/python" -m pip install -r https://raw.githubusercontent.com/nkunievsky/proof-of-human-work-vscode/v0.7.58/requirements.txt
-   "$workvenv/bin/python" -c 'import cv2, ezkl, chiavdf; print("Python environment ready")'
+   "$workvenv/bin/python" -m pip install -r https://raw.githubusercontent.com/nkunievsky/proof-of-human-work-vscode/v0.7.64/requirements.txt
+   "$workvenv/bin/python" -c 'import cv2, ezkl, chiavdf, aiortc, aioice; print("Python environment ready")'
    printf '%s\n' "$workvenv/bin/python"
    ```
 
-3. **Install the VSIX.** Download the [installer](https://github.com/nkunievsky/proof-of-human-work-vscode/releases/download/v0.7.58/proof-of-human-work-0.7.58.vsix). In VS Code press **⇧⌘P**, run **Extensions: Install from VSIX…**, and select the downloaded file. Reload the window if prompted. The [release](https://github.com/nkunievsky/proof-of-human-work-vscode/releases/tag/v0.7.58) includes SHA-256 checksums.
+3. **Install the VSIX.** Download the [installer](https://github.com/nkunievsky/proof-of-human-work-vscode/releases/download/v0.7.64/proof-of-human-work-0.7.64.vsix). In VS Code press **⇧⌘P**, run **Extensions: Install from VSIX…**, and select the downloaded file. Reload the window if prompted. The [release](https://github.com/nkunievsky/proof-of-human-work-vscode/releases/tag/v0.7.64) includes SHA-256 checksums.
 
    <img src="docs/images/install.png" width="590" alt="VS Code command palette with Install from VSIX selected">
 
-4. **Connect the environment.** In **Code → Settings → Settings**, search for `@id:paperPresence.pythonPath`. Paste the absolute Python path from step 2 into the **User** setting. Open your paper’s **folder**, then click **Proof of Human Work** in the Activity Bar. The Session sidebar should show **Start session**.
+4. **Connect the environment.** In **Code → Settings → Settings**, search for `@id:paperPresence.pythonPath`. Paste the absolute Python path from step 2 into the **User** setting. Open your usual **research workspace**, then click **Proof of Human Work** in the Activity Bar. The Session sidebar should show **Start session**.
+
+## Work with code and a manuscript in the same window
+
+Open the full workspace in VS Code. Click **Start session** and select the main LaTeX file, even if it is several folders deep. While the camera and focus checks pass, activity in this window can include writing code, using the terminal and working in chat. Editing a separate script or generating an unrelated dataset leaves the manuscript snapshot unchanged.
+
+For example, if you select `manuscript/main.tex`, the reader files for the first edition appear here.
+
+```text
+research/
+├── code/
+├── data/
+└── manuscript/
+    ├── main.tex
+    ├── references.bib
+    └── Proof of Human Work/
+        └── main - Version 1/
+            ├── paper-with-proof.pdf
+            └── certificate.json
+```
+
+Keep figures, included sections and local styles inside the main file’s folder or its subfolders. Use literal paths relative to that folder. For a bibliography, run BibTeX or Biber first and keep the matching `.bbl` beside the main file. For example, `main.tex` uses `main.bbl`. Computed paths, parent-directory references and symlinks are unsupported.
+
+The 64 MiB and 2,000 file limits apply only to the manuscript and its supported inputs. The size of the rest of the workspace does not matter. The private `.presence-output/` and shared recording metadata in `.paper-presence/` sit beside the main file for new registrations. Keep both out of public repositories.
 
 ## Your first edition
 
@@ -62,7 +85,7 @@ The bundled proof tools are Apple Silicon binaries. The [prebuilt Python 3.12 pa
 
 **2 · Record.** Click **Start session**, select the main file if prompted, and name the paper. Enable the camera on the local browser page, then return to the project in VS Code. Keep the tab open. Check the camera, liveness and editor indicators if time stays at zero.
 
-**3 · Allocate.** Save your edits, stop the session, and choose **Create PDF and allocate time**. For a first trial, select **Save beside the project** in an unshared folder. If the paper has no visible statement, choose whether to add one. Wait for the proof stages to finish and select **Show files**.
+**3 · Allocate.** Save your edits, stop the session, and choose **Create PDF and allocate time**. For a first trial, select **Save beside the manuscript** in an unshared folder. If the paper has no visible statement, choose whether to add one. Wait for the proof stages to finish and select **Show files**.
 
 **4 · Verify.** Choose **Verify PDF and certificate**, then select the exported PDF and its matching certificate. The exported certificate contains all its proof files.
 
@@ -120,26 +143,34 @@ The same menu lets you copy individual macros.
 
 1. In the same project, choose **Start next version** and **Continue … as the next version**. Record the revision and save your changes.
 2. Choose **Chain current version** and select the predecessor by date and edition ID. This command also creates the PDF and allocates the new time. If you already clicked **Create PDF and allocate time**, choose **Carry forward time from…** to reach the same workflow.
-3. Choose a witness. The [online verifier](https://nkunievsky.github.io/proof-of-human-work-verifier/) requires **GitHub Actions** for every link in a chain. First use can prompt you to create a public witness repository. **This computer** is for personal tests. **Independent notary** requires an operator and a verifier configured to trust its key.
+3. Choose a witness. For the [online verifier](https://nkunievsky.github.io/proof-of-human-work-verifier/), choose **GitHub Actions** for every link. **Direct WebRTC** supports Files delivery. **Cloudflare** supports Files and inline delivery. First use can prompt you to create a public witness repository. **This computer** is for personal tests. **Independent notary** requires an operator and a verifier configured to trust its key.
 4. Choose Google Gemini, OpenAI or Anthropic Claude. Enter your provider API key and select an eligible model from your account. The provider can read both consolidated LaTeX manuscripts, including source comments, and may charge for each comparison. The certificate records the model and witness.
-5. For Gemini with GitHub Actions or a local witness, choose **Gemini Files** for long manuscripts or **Inline LaTeX** for short ones. If prompted, approve creating the public witness repository or installing its workflow only after reviewing the disclosure.
+5. For long manuscripts choose **Gemini Files**, **OpenAI Files** or **Claude Files**. For short manuscripts you can choose **Inline LaTeX** when available. If prompted, approve creating the public witness repository or installing its workflow only after reviewing the disclosure.
 6. Choose where to save the pair. You can use GitHub Actions as the witness and still save the PDF locally. Verify the new PDF and certificate together.
 
 For GitHub publishing or the hosted witness, install Git and a current GitHub CLI, then authenticate with `gh auth login`. For the hosted witness, `gh attestation verify --help` should be available. Publishing targets a repository you can write to. The inline continuity protocol in this release allows 64 KiB for the complete serialized request and 16 KiB for the response. A pair of long manuscripts can exceed this limit. The proof tools may need network access for initial setup data.
 
-**Gemini Files** uploads both manuscripts to Google. The witness checks their metadata before and after the judgment, which references those files. This relies on Google serving the same file contents throughout. The extension requests deletion afterward. File IDs, sizes and evaluation dates are disclosed. Steps 1–2 check the uploads, step 3 requests the judgment and steps 4–5 recheck the files. **Retry Gemini Files** can authorize another billable judgment. Check the failed step and any previous attempts first.
+**Direct WebRTC** needs outbound UDP and permission to manage GitHub Actions secrets in the witness repository. The GitHub runner and Google’s STUN service see your public IP. The extension temporarily stores connection details in an Actions secret. It checks connectivity before uploading manuscripts and may try a second runner. If your network blocks UDP, choose **GitHub Actions · Cloudflare** for a new comparison.
+
+| Files option | What the witness checks |
+| --- | --- |
+| Gemini Files | Five exchanges check Google’s file hashes before and after a judgment referencing those uploads. This relies on Google keeping the contents stable throughout. |
+| OpenAI Files (experimental) | Five exchanges check the uploads, request a hash check in an OpenAI Agents environment, confirm reported readiness and obtain a judgment on the uploads. The verifier relies on OpenAI reporting readiness only after both checks succeed. |
+| Claude Files (experimental) | Four exchanges check the prescribed hosted command, its output hashes, the two file copies and a judgment referencing those copies. This relies on Anthropic preserving the copies. |
+
+Both manuscripts must fit the model’s context. OpenAI Files and Claude Files also limit each consolidated manuscript to 8 MiB. The provider receives the full texts. The certificate can reveal file IDs, sizes and evaluation dates. The extension requests deletion afterward, but hosted copies may persist until expiry. Workspace setup, tool use and judgments can carry separate charges. Review the comparison count and any failed step before choosing **Retry**. A new attempt may incur new charges.
 
 ### Where to save
 
 | Option | Result |
 | --- | --- |
-| Save beside the project | The two reader files under `Proof of Human Work/main - Version 1/` for a first edition of `main.tex` |
-| Choose a local folder… | The same folder structure at the selected destination |
+| Save beside the manuscript | The two reader files under `Proof of Human Work/main - Version 1/` for a first edition of `main.tex` |
+| Save an additional local copy… | The same PDF and certificate beside the manuscript and in a second folder you choose |
 | Link to a certificate on my website | Upload the exported certificate unchanged and paste its direct HTTPS URL |
 | Upload certificate to GitHub Gist | An unlisted certificate accessible to anyone with its link. The PDF stays local. |
 | Publish PDF and certificate to a GitHub repository | Both files go to the target repository’s default branch. Readers need access. |
 
-A suffix such as `Version 1 (2)` protects an existing folder. Only chaining adds an edition to the signed history. Keep `.presence-output/` private. It can contain the source archive and proof material and may still sync to cloud storage.
+Each successful export saves the pair beside the main file, including when you publish online. A suffix such as `Version 1 (2)` protects an existing folder. Only chaining adds an edition to the signed history. Keep `.presence-output/` private. It can contain the source archive and proof material and may still sync to cloud storage.
 
 ### What to keep and what to share
 
@@ -164,4 +195,4 @@ The current profile hides the exact recording dates and minutes in the exported 
 - **Source changed.** Resume this edition, save the current inputs while recording and stop before allocating.
 - **Sharing failed after allocation.** Run **Publish PDF and Certificate** on the finalized edition to retry delivery without allocating again.
 
-[Open the illustrated guide](docs/user-guide.pdf) · [Download release assets](https://github.com/nkunievsky/proof-of-human-work-vscode/releases/tag/v0.7.58) · [Report an installation issue](https://github.com/nkunievsky/proof-of-human-work-vscode/issues)
+[Open the illustrated guide](docs/user-guide.pdf) · [Download release assets](https://github.com/nkunievsky/proof-of-human-work-vscode/releases/tag/v0.7.64) · [Report an installation issue](https://github.com/nkunievsky/proof-of-human-work-vscode/issues)

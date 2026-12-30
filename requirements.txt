@@ -6,3 +6,9 @@ ezkl==23.0.5
 pypdf==6.7.2
 asn1crypto==1.5.1
 chiavdf==1.2.4
+
+# Ordered data-only transport for direct GitHub Files comparisons.
+aiortc==1.18.0
+aioice==0.15.1
+pyee==13.0.1
+pyopenssl==26.5.1
