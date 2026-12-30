@@ -4,9 +4,9 @@
 
 **Record a writing session. Allocate its time to an edition. Give readers a verifiable PDF.**
 
-![Apple Silicon only](https://img.shields.io/badge/Apple%20Silicon-only-25635A) ![macOS 15 or later](https://img.shields.io/badge/macOS-15%2B-25635A) ![VS Code](https://img.shields.io/badge/VS%20Code-1.85%2B-1769A6) ![Version](https://img.shields.io/badge/preview-0.7.65-6A4E85)
+![Apple Silicon only](https://img.shields.io/badge/Apple%20Silicon-only-25635A) ![macOS 15 or later](https://img.shields.io/badge/macOS-15%2B-25635A) ![VS Code](https://img.shields.io/badge/VS%20Code-1.85%2B-1769A6) ![Version](https://img.shields.io/badge/preview-0.7.67-6A4E85)
 
-[**Download the VS Code extension**](https://github.com/nkunievsky/proof-of-human-work-vscode/releases/download/v0.7.65/proof-of-human-work-0.7.65.vsix) &nbsp;·&nbsp; [**Online verifier**](https://nkunievsky.github.io/proof-of-human-work-verifier/) &nbsp;·&nbsp; [**Illustrated user guide (PDF)**](docs/user-guide.pdf) &nbsp;·&nbsp; [**Practice project**](examples/first-session)
+[**Download the VS Code extension**](https://github.com/nkunievsky/proof-of-human-work-vscode/releases/download/v0.7.67/proof-of-human-work-0.7.67.vsix) &nbsp;·&nbsp; [**Online verifier**](https://nkunievsky.github.io/proof-of-human-work-verifier/) &nbsp;·&nbsp; [**Illustrated user guide (PDF)**](docs/user-guide.pdf) &nbsp;·&nbsp; [**Practice project**](examples/first-session)
 
 </div>
 
@@ -14,7 +14,7 @@ Proof of Human Work adds a **Session** sidebar to desktop VS Code. While you edi
 
 The [illustrated user guide](docs/user-guide.pdf) walks through **all five storage options on pages 4–8** and **version chaining on pages 9–13**. See **pages 14–16 for default and custom LaTeX comments**, page 18 for arXiv, and page 19 for verification. [Download the PDF](https://raw.githubusercontent.com/nkunievsky/proof-of-human-work-vscode/main/docs/user-guide.pdf) to use its clickable contents.
 
-> **Upgrading from an earlier preview?** Finish exports and stop recording. If upgrading from 0.7.64, your Python requirements and recorder are unchanged. For older versions repeat step 2 to update the packages. Install the new VSIX and run **Developer: Reload Window**. If the sidebar still reports an older registry, restart the Mac after saving your work. Keep your local registry and project files. If a saved session used the older workspace snapshot, resume it once, save the paper and stop again. Earlier certificates keep their original evidence. An edition without a signed LaTeX entry point cannot be used as a predecessor in a new chain. Start a new certified history in that case.
+> **Upgrading from an earlier preview?** Finish exports, save your edits, stop recording and close the old camera tab. Versions 0.7.64 through 0.7.66 use the same Python packages as this release. For earlier versions, repeat step 2. Install the new VSIX and run **Developer: Reload Window**. If the sidebar still reports an older registry, save your work and restart the Mac. Keep your local registry and project files. If a saved session used the older workspace snapshot, resume it once, save the paper and stop again. Earlier certificates keep their original evidence. An edition without a signed LaTeX entry point cannot be used as a predecessor in a new chain. Start a new certified history in that case.
 
 ## System requirements
 
@@ -43,12 +43,12 @@ The bundled proof tools are Apple Silicon binaries. The [prebuilt Python 3.12 pa
    ```sh
    workvenv="$HOME/.local/share/proof-of-human-work/venv"
    "$(brew --prefix python@3.12)/bin/python3.12" -m venv "$workvenv"
-   "$workvenv/bin/python" -m pip install -r https://raw.githubusercontent.com/nkunievsky/proof-of-human-work-vscode/v0.7.65/requirements.txt
+   "$workvenv/bin/python" -m pip install -r https://raw.githubusercontent.com/nkunievsky/proof-of-human-work-vscode/v0.7.67/requirements.txt
    "$workvenv/bin/python" -c 'import cv2, ezkl, chiavdf, aiortc, aioice; print("Python environment ready")'
    printf '%s\n' "$workvenv/bin/python"
    ```
 
-3. **Install the VSIX.** Download the [installer](https://github.com/nkunievsky/proof-of-human-work-vscode/releases/download/v0.7.65/proof-of-human-work-0.7.65.vsix). In VS Code press **⇧⌘P**, run **Extensions: Install from VSIX…**, and select the downloaded file. Reload the window if prompted. The [release](https://github.com/nkunievsky/proof-of-human-work-vscode/releases/tag/v0.7.65) includes SHA-256 checksums.
+3. **Install the VSIX.** Download the [installer](https://github.com/nkunievsky/proof-of-human-work-vscode/releases/download/v0.7.67/proof-of-human-work-0.7.67.vsix). In VS Code press **⇧⌘P**, run **Extensions: Install from VSIX…**, and select the downloaded file. Reload the window if prompted. The [release](https://github.com/nkunievsky/proof-of-human-work-vscode/releases/tag/v0.7.67) includes SHA-256 checksums.
 
    <img src="docs/images/install.png" width="590" alt="VS Code command palette with Install from VSIX selected">
 
@@ -102,6 +102,20 @@ The 64 MiB and 2,000 file limits apply only to the manuscript and its supported 
 **3 · Allocate.** Save your edits, stop the session, and choose **Create PDF and allocate time**. For a first trial, select **Save beside the manuscript** in an unshared folder. If the paper has no visible statement, choose whether to add one. Wait for the proof stages to finish and select **Show files**.
 
 **4 · Verify.** Choose **Verify PDF and certificate**, then select the exported PDF and its matching certificate. The exported certificate contains all its proof files.
+
+</td></tr></table>
+
+### Read the session counter
+
+<table><tr><td width="33%" valign="top"><img src="docs/images/focus.png" width="270" alt="Example session showing 6 minutes 45 seconds eligible and 8 of 9 focused minute checks passed"></td><td valign="top">
+
+**Eligible time** includes receipt-backed and pending seconds. In this example, the recorder logged 7m 15s and excluded 30s. Of the 6m 45s still eligible, 45s await confirmation.
+
+**Minute checks in focus** counts a scheduled camera check only when the recorded VS Code window had focus for all three samples. Here, 8 of 9 checks passed. Use the time counter to see how many seconds count. A check can cover a minute in which you worked for only a few seconds.
+
+**Live check** describes the latest camera samples. A scheduled check needs a qualifying face in all three frames and a passing liveness result. A later live pass cannot restore a minute that failed.
+
+While the camera is running, scheduled checks continue when you switch apps. Time stops accruing outside the project window. A failed check can still exclude seconds recorded in the same minute, even when the check is omitted from the focused ratio. The sidebar lists excluded seconds separately.
 
 </td></tr></table>
 
@@ -204,9 +218,10 @@ The current profile hides the exact recording dates and minutes in the exported 
 ### If something looks wrong
 
 - **No sidebar.** Open a trusted local folder and use **View: Open View… → Session** under Proof of Human Work.
+- **Face detected but time is paused.** Check that the recorded VS Code window has focus. Keep your face in view with even lighting. A missed face in any one sample can affect the minute.
 - **Camera tab closed.** When frames stop, select **Reopen camera** in the same sidebar, then **Enable camera** in the new tab.
 - **Slow export.** Leave VS Code open. Check the progress message. Background time proofs and parallel proving are configurable in **Recording settings**.
 - **Source changed.** Resume this edition, save the current inputs while recording and stop before allocating.
 - **Sharing failed after allocation.** Run **Publish PDF and Certificate** on the finalized edition to retry delivery without allocating again.
 
-[Open the illustrated guide](docs/user-guide.pdf) · [Download release assets](https://github.com/nkunievsky/proof-of-human-work-vscode/releases/tag/v0.7.65) · [Report an installation issue](https://github.com/nkunievsky/proof-of-human-work-vscode/issues)
+[Open the illustrated guide](docs/user-guide.pdf) · [Download release assets](https://github.com/nkunievsky/proof-of-human-work-vscode/releases/tag/v0.7.67) · [Report an installation issue](https://github.com/nkunievsky/proof-of-human-work-vscode/issues)
