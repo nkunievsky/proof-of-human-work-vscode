@@ -4,9 +4,9 @@
 
 **Record a writing session. Allocate its time to an edition. Give readers a verifiable PDF.**
 
-![Apple Silicon only](https://img.shields.io/badge/Apple%20Silicon-only-25635A) ![macOS 15 or later](https://img.shields.io/badge/macOS-15%2B-25635A) ![VS Code](https://img.shields.io/badge/VS%20Code-1.85%2B-1769A6) ![Version](https://img.shields.io/badge/preview-0.7.64-6A4E85)
+![Apple Silicon only](https://img.shields.io/badge/Apple%20Silicon-only-25635A) ![macOS 15 or later](https://img.shields.io/badge/macOS-15%2B-25635A) ![VS Code](https://img.shields.io/badge/VS%20Code-1.85%2B-1769A6) ![Version](https://img.shields.io/badge/preview-0.7.65-6A4E85)
 
-[**Download the VS Code extension**](https://github.com/nkunievsky/proof-of-human-work-vscode/releases/download/v0.7.64/proof-of-human-work-0.7.64.vsix) &nbsp;·&nbsp; [**Online verifier**](https://nkunievsky.github.io/proof-of-human-work-verifier/) &nbsp;·&nbsp; [**Illustrated user guide (PDF)**](docs/user-guide.pdf) &nbsp;·&nbsp; [**Practice project**](examples/first-session)
+[**Download the VS Code extension**](https://github.com/nkunievsky/proof-of-human-work-vscode/releases/download/v0.7.65/proof-of-human-work-0.7.65.vsix) &nbsp;·&nbsp; [**Online verifier**](https://nkunievsky.github.io/proof-of-human-work-verifier/) &nbsp;·&nbsp; [**Illustrated user guide (PDF)**](docs/user-guide.pdf) &nbsp;·&nbsp; [**Practice project**](examples/first-session)
 
 </div>
 
@@ -14,7 +14,7 @@ Proof of Human Work adds a **Session** sidebar to desktop VS Code. While you edi
 
 The [illustrated user guide](docs/user-guide.pdf) walks through **all five storage options on pages 4–8** and **version chaining on pages 9–13**. See **pages 14–16 for default and custom LaTeX comments**, page 18 for arXiv, and page 19 for verification. [Download the PDF](https://raw.githubusercontent.com/nkunievsky/proof-of-human-work-vscode/main/docs/user-guide.pdf) to use its clickable contents.
 
-> **Upgrading from an earlier preview?** Finish exports and stop recording. Repeat step 2 to update the Python packages for direct GitHub connections. Install the new VSIX and run **Developer: Reload Window**. If the sidebar still reports an older registry, restart the Mac after saving your work. Keep your local registry and project files. If a saved session used the older workspace snapshot, resume it once, save the paper and stop again. Earlier certificates keep their original evidence. An edition without a signed LaTeX entry point cannot be used as a predecessor in a new chain. Start a new certified history in that case.
+> **Upgrading from an earlier preview?** Finish exports and stop recording. If upgrading from 0.7.64, your Python requirements and recorder are unchanged. For older versions repeat step 2 to update the packages. Install the new VSIX and run **Developer: Reload Window**. If the sidebar still reports an older registry, restart the Mac after saving your work. Keep your local registry and project files. If a saved session used the older workspace snapshot, resume it once, save the paper and stop again. Earlier certificates keep their original evidence. An edition without a signed LaTeX entry point cannot be used as a predecessor in a new chain. Start a new certified history in that case.
 
 ## System requirements
 
@@ -43,16 +43,30 @@ The bundled proof tools are Apple Silicon binaries. The [prebuilt Python 3.12 pa
    ```sh
    workvenv="$HOME/.local/share/proof-of-human-work/venv"
    "$(brew --prefix python@3.12)/bin/python3.12" -m venv "$workvenv"
-   "$workvenv/bin/python" -m pip install -r https://raw.githubusercontent.com/nkunievsky/proof-of-human-work-vscode/v0.7.64/requirements.txt
+   "$workvenv/bin/python" -m pip install -r https://raw.githubusercontent.com/nkunievsky/proof-of-human-work-vscode/v0.7.65/requirements.txt
    "$workvenv/bin/python" -c 'import cv2, ezkl, chiavdf, aiortc, aioice; print("Python environment ready")'
    printf '%s\n' "$workvenv/bin/python"
    ```
 
-3. **Install the VSIX.** Download the [installer](https://github.com/nkunievsky/proof-of-human-work-vscode/releases/download/v0.7.64/proof-of-human-work-0.7.64.vsix). In VS Code press **⇧⌘P**, run **Extensions: Install from VSIX…**, and select the downloaded file. Reload the window if prompted. The [release](https://github.com/nkunievsky/proof-of-human-work-vscode/releases/tag/v0.7.64) includes SHA-256 checksums.
+3. **Install the VSIX.** Download the [installer](https://github.com/nkunievsky/proof-of-human-work-vscode/releases/download/v0.7.65/proof-of-human-work-0.7.65.vsix). In VS Code press **⇧⌘P**, run **Extensions: Install from VSIX…**, and select the downloaded file. Reload the window if prompted. The [release](https://github.com/nkunievsky/proof-of-human-work-vscode/releases/tag/v0.7.65) includes SHA-256 checksums.
 
    <img src="docs/images/install.png" width="590" alt="VS Code command palette with Install from VSIX selected">
 
-4. **Connect the environment.** In **Code → Settings → Settings**, search for `@id:paperPresence.pythonPath`. Paste the absolute Python path from step 2 into the **User** setting. Open your usual **research workspace**, then click **Proof of Human Work** in the Activity Bar. The Session sidebar should show **Start session**.
+4. **Connect the environment.** In **Code → Settings → Settings**, search for `@id:paperPresence.pythonPath`. Paste the absolute Python path from step 2 into the **User** setting. Open your usual **research workspace**, then click **Proof of Human Work** in the Activity Bar. The Session sidebar checks your setup before you start.
+
+### Check for missing requirements
+
+<table><tr><td width="35%" valign="top"><img src="docs/images/setup.png" width="270" alt="Example setup report for a Mac missing Python, pdfLaTeX and GitHub CLI"></td><td valign="top">
+
+Open **Session** in a trusted local workspace. Expand **Setup** or run **Proof of Human Work: Check Setup** from the Command Palette. The example shows a Mac missing Python, pdfLaTeX and GitHub CLI.
+
+**Recording and export** lists platform, Mac Input Counts, Python, package, timestamp tool, LaTeX and proof tool issues. If Python cannot run, complete steps 1, 2 and 4 above, then choose **Check setup again** to see the package list.
+
+**Optional features** lists dependencies for GitHub, Direct WebRTC, arXiv or older certificates. You can record and save locally without GitHub.
+
+The check runs locally. It installs nothing, changes no settings and never opens the camera. Camera permission, network access and GitHub sign-in are checked when you use those features.
+
+</td></tr></table>
 
 ## Work with code and a manuscript in the same window
 
@@ -195,4 +209,4 @@ The current profile hides the exact recording dates and minutes in the exported 
 - **Source changed.** Resume this edition, save the current inputs while recording and stop before allocating.
 - **Sharing failed after allocation.** Run **Publish PDF and Certificate** on the finalized edition to retry delivery without allocating again.
 
-[Open the illustrated guide](docs/user-guide.pdf) · [Download release assets](https://github.com/nkunievsky/proof-of-human-work-vscode/releases/tag/v0.7.64) · [Report an installation issue](https://github.com/nkunievsky/proof-of-human-work-vscode/issues)
+[Open the illustrated guide](docs/user-guide.pdf) · [Download release assets](https://github.com/nkunievsky/proof-of-human-work-vscode/releases/tag/v0.7.65) · [Report an installation issue](https://github.com/nkunievsky/proof-of-human-work-vscode/issues)
