@@ -4,9 +4,9 @@
 
 **Record a writing session. Allocate its time to an edition. Give readers a verifiable PDF.**
 
-![Apple Silicon only](https://img.shields.io/badge/Apple%20Silicon-only-25635A) ![macOS 15 or later](https://img.shields.io/badge/macOS-15%2B-25635A) ![VS Code](https://img.shields.io/badge/VS%20Code-1.85%2B-1769A6) ![Version](https://img.shields.io/badge/preview-0.7.69-6A4E85)
+![Apple Silicon only](https://img.shields.io/badge/Apple%20Silicon-only-25635A) ![macOS 15 or later](https://img.shields.io/badge/macOS-15%2B-25635A) ![VS Code](https://img.shields.io/badge/VS%20Code-1.85%2B-1769A6) ![Version](https://img.shields.io/badge/preview-0.7.70-6A4E85)
 
-[**Download the VS Code extension**](https://github.com/nkunievsky/proof-of-human-work-vscode/releases/download/v0.7.69/proof-of-human-work-0.7.69.vsix) &nbsp;·&nbsp; [**Online verifier**](https://nkunievsky.github.io/proof-of-human-work-verifier/) &nbsp;·&nbsp; [**Illustrated user guide (PDF)**](docs/user-guide.pdf) &nbsp;·&nbsp; [**Practice project**](examples/first-session)
+[**Download the VS Code extension**](https://github.com/nkunievsky/proof-of-human-work-vscode/releases/download/v0.7.70/proof-of-human-work-0.7.70.vsix) &nbsp;·&nbsp; [**Online verifier**](https://nkunievsky.github.io/proof-of-human-work-verifier/) &nbsp;·&nbsp; [**Illustrated user guide (PDF)**](docs/user-guide.pdf) &nbsp;·&nbsp; [**Practice project**](examples/first-session)
 
 </div>
 
@@ -45,12 +45,12 @@ The bundled proof tools are Apple Silicon binaries. The [prebuilt Python 3.12 pa
    ```sh
    workvenv="$HOME/.local/share/proof-of-human-work/venv"
    "$(brew --prefix python@3.12)/bin/python3.12" -m venv "$workvenv"
-   "$workvenv/bin/python" -m pip install -r https://raw.githubusercontent.com/nkunievsky/proof-of-human-work-vscode/v0.7.69/requirements.txt
+   "$workvenv/bin/python" -m pip install -r https://raw.githubusercontent.com/nkunievsky/proof-of-human-work-vscode/v0.7.70/requirements.txt
    "$workvenv/bin/python" -c 'import cv2, ezkl, chiavdf, aiortc, aioice; print("Python environment ready")'
    printf '%s\n' "$workvenv/bin/python"
    ```
 
-3. **Install the VSIX.** Download the [installer](https://github.com/nkunievsky/proof-of-human-work-vscode/releases/download/v0.7.69/proof-of-human-work-0.7.69.vsix). In VS Code press **⇧⌘P**, run **Extensions: Install from VSIX…**, and select the downloaded file. Reload the window if prompted. The [release](https://github.com/nkunievsky/proof-of-human-work-vscode/releases/tag/v0.7.69) includes SHA-256 checksums.
+3. **Install the VSIX.** Download the [installer](https://github.com/nkunievsky/proof-of-human-work-vscode/releases/download/v0.7.70/proof-of-human-work-0.7.70.vsix). In VS Code press **⇧⌘P**, run **Extensions: Install from VSIX…**, and select the downloaded file. Reload the window if prompted. The [release](https://github.com/nkunievsky/proof-of-human-work-vscode/releases/tag/v0.7.70) includes SHA-256 checksums.
 
    <img src="docs/images/install.png" width="590" alt="VS Code command palette with Install from VSIX selected">
 
@@ -123,7 +123,13 @@ While the camera is running, scheduled checks continue when you switch apps. Tim
 
 ### Check a published edition online
 
-Readers can [verify a PDF and certificate](https://nkunievsky.github.io/proof-of-human-work-verifier/) or [compare two editions for overlapping allocations](https://nkunievsky.github.io/proof-of-human-work-verifier/#compare) in a browser. For a comparison, supply two certificates from the same registry. Add either PDF to check its document match. The report distinguishes a shared signed ancestor from time claimed by two distinct allocations.
+Open [Verify a certificate](https://nkunievsky.github.io/proof-of-human-work-verifier/) and select the exported PDF and `certificate.json`. **Those two files are enough for a new export.** The verifier uses the included public key to check the signature, proofs and PDF match. A valid signature alone cannot tell you who owns that key.
+
+- **Authors** can run **Proof of Human Work: Export Issuer Public Key** on the Mac that issued the certificate. Share only `registry-public-key.json` through a separate channel, such as your institutional profile. Keep the registry folder private.
+- **Readers** can open [Authenticate issuer](https://nkunievsky.github.io/proof-of-human-work-verifier/#authenticate) and select that independently obtained key along with the certificate and PDF. A mismatch stops verification.
+- **Earlier single-file exports** without an embedded key can be upgraded after this check. Choose **Download self-contained certificate** and keep it with the same PDF. This preserves the signed evidence and requires no new recording.
+
+To [compare allocations](https://nkunievsky.github.io/proof-of-human-work-verifier/#compare), supply two certificates from the same registry. Add either PDF to check its document match. The report distinguishes a shared signed ancestor from time claimed by two distinct allocations. Strict comparisons also require independently obtained recording credentials.
 
 ### Put the time in an author footnote
 
@@ -200,6 +206,8 @@ Both manuscripts must fit the model’s context. OpenAI Files and Claude Files a
 | Upload certificate to GitHub Gist | An unlisted certificate accessible to anyone with its link. The PDF stays local. |
 | Publish PDF and certificate to a GitHub repository | Both files go to the target repository’s default branch. Readers need access. |
 
+For GitHub, choose a repository, then accept the suggested folder name or enter a name such as `Labor Markets v2`. Use a different folder for each edition. Choose **Open both files on GitHub** to see `paper.pdf` and `certificate.json` together under `papers/Labor Markets v2/`. The PDF links to the first commit, which contains only the certificate. The second commit adds the PDF.
+
 Each successful export saves the pair beside the main file, including when you publish online. A suffix such as `Version 1 (2)` protects an existing folder. Only chaining adds an edition to the signed history. Keep `.presence-output/` private. It can contain the source archive and proof material and may still sync to cloud storage.
 
 ### What to keep and what to share
@@ -226,4 +234,4 @@ The current profile hides the exact recording dates and minutes in the exported 
 - **Source changed.** Resume this edition, save the current inputs while recording and stop before allocating.
 - **Sharing failed after allocation.** Run **Publish PDF and Certificate** on the finalized edition to retry delivery without allocating again.
 
-[Open the illustrated guide](docs/user-guide.pdf) · [Download release assets](https://github.com/nkunievsky/proof-of-human-work-vscode/releases/tag/v0.7.69) · [Report an installation issue](https://github.com/nkunievsky/proof-of-human-work-vscode/issues)
+[Open the illustrated guide](docs/user-guide.pdf) · [Download release assets](https://github.com/nkunievsky/proof-of-human-work-vscode/releases/tag/v0.7.70) · [Report an installation issue](https://github.com/nkunievsky/proof-of-human-work-vscode/issues)
